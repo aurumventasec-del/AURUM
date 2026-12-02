@@ -36,7 +36,7 @@
         }
     </script>
     <style>
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+- { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         html { scroll-behavior: smooth; }
         body {
             background-color: #050505;
@@ -790,7 +790,7 @@
         </div>
     </section>
 
-    <!-- DOCK FLOTANTE MÓVIL (5 ACCESOS DIRECTOS LIMPIOS) -->
+    <!-- DOCK FLOTANTE MÓVIL (4 ACCESOS DIRECTOS LIMPIOS) -->
     <nav id="mobileBottomNav" class="lg:hidden fixed bottom-3 inset-x-2.5 z-40 glass-dock rounded-2xl p-1.5 grid grid-cols-4 gap-1">
         <button type="button" onclick="window.navigateToView('home')" data-nav="home" class="mobile-dock-btn active rounded-xl py-2 flex flex-col items-center justify-center gap-0.5 text-gray-400">
             <i class="fas fa-home text-xs sm:text-sm transition-transform"></i>
@@ -1348,7 +1348,7 @@
     <!-- MOTOR PRINCIPAL: ANIMACIONES, NAVEGACIÓN SPA, TIENDA Y GESTOR -->
     <script>
         /* =========================================================
-           1. CANVAS DE HOJAS Y DESTELLOS DORADOS
+1. CANVAS DE HOJAS Y DESTELLOS DORADOS
         ========================================================= */
         (function initGoldLeavesCanvas() {
             const canvas = document.getElementById('goldLeavesCanvas');
@@ -1419,7 +1419,7 @@
         })();
 
         /* =========================================================
-           2. UTILIDADES, VIBRACIÓN HÁPTICA Y SPLASH SCREEN
+2. UTILIDADES, VIBRACIÓN HÁPTICA Y SPLASH SCREEN
         ========================================================= */
         function hapticTap(ms = 12) {
             if (navigator.vibrate) {
@@ -1483,7 +1483,7 @@
         });
 
         /* =========================================================
-           3. REVELADO PROGRESIVO DE TARJETAS AL HACER SCROLL
+3. REVELADO PROGRESIVO DE TARJETAS AL HACER SCROLL
         ========================================================= */
         let cardObserver = null;
         function observeCards(container) {
@@ -1510,7 +1510,7 @@
         }
 
         /* =========================================================
-           4. NAVEGACIÓN SPA (INICIO, CATÁLOGO, COMBOS, INFO)
+4. NAVEGACIÓN SPA (INICIO, CATÁLOGO, COMBOS, INFO)
         ========================================================= */
         let currentActiveView = 'home';
 
@@ -1563,9 +1563,8 @@
         };
 
         /* =========================================================
-           5. DATOS DEL CATÁLOGO, INVENTARIO Y CARRITO
+5. DATOS DEL CATÁLOGO, INVENTARIO Y CARRITO
         ========================================================= */
-        // Lectura tolerante de datos locales: evita que un JSON dañado bloquee toda la tienda.
         function readStoredJSON(key, fallback) {
             try {
                 const raw = localStorage.getItem(key);
@@ -1577,8 +1576,6 @@
         }
 
         const WHATSAPP_PHONE = '593989423504';
-        // IMPORTANTE: este PIN solo oculta la interfaz; al estar en JavaScript no protege datos.
-        // Para producción, mover autenticación, inventario y pedidos a un backend con permisos.
         const ADMIN_PIN = '2529';
         const CATEGORIES = ['Todos', 'Tecnología', 'Hogar', 'Cuidado Personal', 'Accesorios'];
         let activeCategory = 'Todos';
@@ -1877,6 +1874,24 @@
 - Brinda total tranquilidad al viajar en transporte público, ferias o centros comerciales.
 - Olvídate de usar fundas individuales incómodas o papel aluminio.
 - Resistente al agua, dobleces leves y desgaste cotidiano.`, img: '' },
+
+            /* PRODUCTOS NUEVOS AÑADIDOS DESDE INVENTARIO */
+            { id: 35, name: 'Glucómetro Digital', price: 0.00, category: 'Cuidado Personal', isCombo: false, desc: 'Medidor digital portátil de glucosa en sangre de lectura rápida y precisa para control diario en el hogar.', features: `- Pantalla LCD clara de fácil lectura en segundos.\n- Diseño compacto y ligero para llevar en el bolso o botiquín.\n- Operación sencilla con muestra mínima.\n- Memoria interna de mediciones.\n- Estuche protector incluido.`, benefits: `- Control confiable de niveles de glucosa desde casa.\n- Resultados rápidos sin esperas.\n- Ideal para seguimiento preventivo diario.\n- Fácil de usar para adultos y adultos mayores.\n- Portátil para viajes o salidas.`, img: '' },
+            { id: 36, name: 'Tensiómetro de Muñeca Digital', price: 0.00, category: 'Cuidado Personal', isCombo: false, desc: 'Monitor automático de presión arterial y pulso para muñeca, ultracompacto y práctico para llevar a cualquier lugar.', features: `- Pantalla digital con indicadores claros de presión y pulso.\n- Muñequera ajustable ergonómica.\n- Medición automática con un solo botón.\n- Memoria de registros anteriores.\n- Caja rígida portátil incluida.`, benefits: `- Medición rápida y cómoda sin quitarse prendas.\n- Tamaño de bolsillo ideal para llevar en la cartera o mochila.\n- Monitoreo preventivo en segundos.\n- Fácil lectura y operación intuitiva.\n- Respaldo útil para el cuidado diario.`, img: '' },
+            { id: 37, name: 'Foco LED de Navidad', price: 0.00, category: 'Hogar', isCombo: false, desc: 'Foco decorativo LED de colores festivos ideal para iluminar salas, balcones, árboles y reuniones navideñas.', features: `- Iluminación LED multicolor de bajo consumo energético.\n- Rosca estándar E27 compatible con boquillas comunes.\n- Encendido instantáneo sin calentamiento.\n- Larga vida útil.\n- Efecto luminoso decorativo vibrante.`, benefits: `- Crea un ambiente navideño alegre al instante.\n- Instalación directa en cualquier boquilla de foco.\n- Ahorra energía frente a luces tradicionales.\n- No requiere cables ni conexiones complejas.\n- Ideal para interiores y balcones techados.`, img: '' },
+            { id: 38, name: 'Power Bank 10,000mAh (Carga Estándar)', price: 0.00, category: 'Tecnología', isCombo: false, desc: 'Batería externa portátil de 10,000mAh para respaldo energético diario de celulares, audífonos y accesorios USB.', features: `- Capacidad de 10,000mAh en formato compacto.\n- Salidas USB universales.\n- Indicador LED de nivel de carga.\n- Protección electrónica contra sobrecarga.\n- Carcasa ligera y resistente.`, benefits: `- Energía de respaldo siempre disponible fuera de casa.\n- Compatible con cualquier teléfono mediante cable USB.\n- Fácil de guardar en bolsillos o mochilas.\n- Cuida la batería de tus equipos con carga estable.\n- Ideal para uso diario, clases o viajes.`, img: '' },
+            { id: 39, name: 'Reloj Inteligente Apple Watch 1:1 (45mm)', price: 0.00, category: 'Tecnología', isCombo: false, desc: 'Smartwatch edición 45mm con pantalla HD táctil, llamadas Bluetooth, notificaciones y monitoreo deportivo.', features: `- Caja de 45mm con pantalla HD de borde a borde.\n- Llamadas Bluetooth y notificaciones de WhatsApp y redes.\n- Sensores de actividad física, ritmo cardíaco y pasos.\n- Correas intercambiables de 45mm.\n- Compatible con Android e iOS.`, benefits: `- Revisa mensajes y contesta llamadas desde tu muñeca.\n- Estilo moderno y elegante de 45mm.\n- Personaliza carátulas y correas a tu gusto.\n- Monitorea tu actividad diaria y entrenamientos.\n- Control práctico de música y cámara del celular.`, img: '' },
+            { id: 40, name: 'Reloj Inteligente Apple Watch 1:1 (46mm)', price: 0.00, category: 'Tecnología', isCombo: false, desc: 'Smartwatch edición 46mm de pantalla amplia de alta definición, conectividad Bluetooth fluida y funciones inteligentes completas.', features: `- Caja amplia de 46mm con pantalla HD brillante.\n- Altavoz y micrófono integrados para llamadas.\n- Notificaciones inteligentes en tiempo real.\n- Modos deportivos y monitoreo de salud.\n- Compatible con Android e iOS.`, benefits: `- Mayor área visual para leer mensajes con comodidad.\n- Contesta llamadas sin sacar el teléfono.\n- Diseño estilizado de última generación.\n- Batería de buen rendimiento para el día a día.\n- Múltiples esferas y accesos rápidos.`, img: '' },
+            { id: 41, name: 'Audífonos Bluetooth Tipo Arete (Clip-On)', price: 0.00, category: 'Tecnología', isCombo: false, desc: 'Audífonos inalámbricos de diseño abierto tipo clip que se sujetan suavemente a la oreja sin obstruir el canal auditivo.', features: `- Diseño ergonómico tipo arete (Clip-On) ultraligero.\n- Conectividad Bluetooth estable de bajo consumo.\n- Estuche de carga compacto incluido.\n- Controles táctiles para música y llamadas.\n- Audio nítido con percepción del entorno.`, benefits: `- Máxima comodidad sin presión ni dolor dentro del oído.\n- Te permite escuchar tu entorno al caminar o hacer deporte.\n- Sujeción firme que no se cae con el movimiento.\n- Diseño moderno y discreto.\n- Ideales para uso prolongado en oficina o calle.`, img: '' },
+            { id: 42, name: 'Cable con Soporte Integrado', price: 0.00, category: 'Accesorios', isCombo: false, desc: 'Cable de carga reforzado con soporte integrado para mantener tu celular inclinado mientras cargas, miras videos o haces videollamadas.', features: `- Diseño 2 en 1: cable de carga y soporte para teléfono.\n- Recubrimiento flexible y resistente a dobleces.\n- Conector firme de alta conductividad.\n- Ángulo cómodo para visualización horizontal o vertical.\n- Compacto y fácil de enrollar.`, benefits: `- Mira series, clases o videollamadas cómodamente mientras se carga.\n- Evita que el cable se doble o rompa en la punta.\n- No necesitas llevar un soporte adicional.\n- Ideal para escritorio, mesa de noche o viajes.\n- Carga estable y segura.`, img: '' },
+            { id: 43, name: 'Cable con Soporte Desmontable', price: 0.00, category: 'Accesorios', isCombo: false, desc: 'Cable de carga versátil con base de soporte desmontable para ajustar o usar por separado según tu comodidad.', features: `- Soporte desmontable acoplable al cable.\n- Cable reforzado de alta durabilidad.\n- Transmisión estable de energía y datos.\n- Diseño práctico para escritorio o mesa.\n- Fácil de guardar y transportar.`, benefits: `- Usa el cable con o sin soporte según lo necesites.\n- Sostiene el celular firme durante videollamadas o videos.\n- Protege el conector contra tirones y torceduras.\n- Mayor versatilidad que un cable convencional.\n- Ideal para trabajo, estudio o entretenimiento.`, img: '' },
+            { id: 44, name: 'Cable USB a Tipo-C (2A)', price: 0.00, category: 'Accesorios', isCombo: false, desc: 'Cable de carga y sincronización de USB-A a Tipo-C de 2 Amperios para teléfonos, power banks y accesorios modernos.', features: `- Conectores USB-A a USB Tipo-C.\n- Corriente de salida estable de 2A.\n- Recubrimiento resistente al uso diario.\n- Compatible con transferencia de datos y carga.\n- Ajuste firme en el puerto del dispositivo.`, benefits: `- Carga confiable para celulares Android, parlantes y power banks.\n- Evita desconexiones intermitentes.\n- Buena flexibilidad sin enredos.\n- Repuesto indispensable para casa, auto u oficina.\n- Compatible con cualquier cubo USB estándar.`, img: '' },
+            { id: 45, name: 'Cable USB a Tipo-C', price: 0.00, category: 'Accesorios', isCombo: false, desc: 'Cable universal de USB-A a Tipo-C diseñado para carga diaria y transferencia de datos con amplia compatibilidad.', features: `- Interfaz USB estándar a conector Tipo-C reversible.\n- Construcción durable para uso cotidiano.\n- Soporta carga y sincronización de archivos.\n- Conectores reforzados en los extremos.\n- Compatible con múltiples marcas y dispositivos.`, benefits: `- Conéctalo por cualquier lado gracias a su punta Tipo-C.\n- Ideal como cable principal o de respaldo en la mochila.\n- Funciona con cargadores de pared, laptops y power banks.\n- Larga vida útil frente a dobleces habituales.\n- Práctico y ligero.`, img: '' },
+            { id: 46, name: 'Cable Tipo-C a Lightning (1m)', price: 0.00, category: 'Accesorios', isCombo: false, desc: 'Cable de 1 metro de USB Tipo-C a Lightning diseñado para carga rápida PD y sincronización segura en dispositivos iPhone y iPad.', features: `- Conectores USB Tipo-C a Lightning.\n- Longitud práctica de 1 metro.\n- Compatible con cubos de carga rápida Power Delivery (PD).\n- Sincronización estable de datos.\n- Cubierta resistente y flexible.`, benefits: `- Aprovecha la carga rápida de tu cargador Tipo-C en iPhone.\n- Medida ideal de 1m para escritorio, auto o power bank.\n- Conexión firme sin mensajes de error.\n- Fácil de llevar sin exceso de cable.\n- Durabilidad confiable para el uso diario.`, img: '' },
+            { id: 47, name: 'Cable USB a Lightning (1m)', price: 0.00, category: 'Accesorios', isCombo: false, desc: 'Cable de 1 metro de USB-A a Lightning para cargar y sincronizar dispositivos iPhone, iPad y AirPods con puertos USB tradicionales.', features: `- Conectores USB-A estándar a Lightning.\n- Longitud de 1 metro cómoda para uso diario.\n- Soporta carga estable y transferencia de datos.\n- Extremos reforzados contra desgaste.\n- Compatible con cubos USB, PC y puertos de auto.`, benefits: `- Conecta tu iPhone a cualquier cargador USB estándar o computadora.\n- Largo ideal de 1m sin enredos.\n- Excelente opción de repuesto para oficina o vehículo.\n- Carga segura que protege la batería.\n- Ligero y resistente.`, img: '' },
+            { id: 48, name: 'Cable USB a Lightning (2m)', price: 0.00, category: 'Accesorios', isCombo: false, desc: 'Cable extra largo de 2 metros de USB-A a Lightning para mayor alcance y comodidad mientras cargas tu dispositivo lejos del enchufe.', features: `- Longitud extendida de 2 metros.\n- Conectores USB-A a Lightning de ajuste preciso.\n- Recubrimiento reforzado para mayor resistencia.\n- Carga estable y sincronización de datos.\n- Compatible con iPhone, iPad y accesorios Lightning.`, benefits: `- Usa tu teléfono cómodamente en la cama o sofá mientras carga.\n- Llega sin problemas a enchufes lejanos o asientos traseros del auto.\n- Evita tirones accidentales por falta de longitud.\n- Ideal para el dormitorio, sala o estación de trabajo.\n- Gran durabilidad para uso continuo.`, img: '' },
+            { id: 49, name: 'Cable de Carga (2m)', price: 0.00, category: 'Accesorios', isCombo: false, desc: 'Cable de carga de 2 metros de largo alcance para mayor libertad de movimiento mientras mantienes tus dispositivos conectados.', features: `- Longitud extendida de 2 metros.\n- Construcción flexible y resistente al desgaste.\n- Transmisión estable de energía.\n- Conectores sólidos de buen ajuste.\n- Ideal para uso en hogar u oficina.`, benefits: `- Alcance superior para usar tu equipo cómodamente mientras se carga.\n- Elimina la incomodidad de cables cortos junto al tomacorriente.\n- Resistente al uso diario.\n- Práctico para habitaciones, salas o escritorios amplios.\n- Fácil de enrollar y guardar.`, img: '' },
+            { id: 50, name: 'Adaptador Jack de Audífonos', price: 0.00, category: 'Accesorios', isCombo: false, desc: 'Adaptador compacto de audio para conectar audífonos tradicionales de plug 3.5mm a dispositivos modernos sin puerto auxiliar.', features: `- Entrada hembra universal auxiliar 3.5mm.\n- Transmisión de audio estéreo clara y sin interferencias.\n- Diseño ultracompacto y ligero.\n- Compatible con controles de volumen y micrófono de audífonos.\n- Plug & Play: funciona al instante sin configuraciones.`, benefits: `- Sigue usando tus audífonos favoritos de cable en celulares modernos.\n- También sirve para conectar el teléfono al cable auxiliar del auto o parlante.\n- Cabe en cualquier bolsillo o estuche.\n- Sonido limpio sin cortes ni estática.\n- Solución económica y práctica.`, img: '' },
             
             /* COMBOS VIP */
             { id: 991, name: 'Combo Energía Total (Power Bank 20000mAh + Cargador 35W)', price: 35.00, category: 'Combos', isCombo: true, desc: 'El paquete definitivo de autonomía para tu celular. Lleva la batería portátil de 20,000mAh Futurem junto al cargador rápido de 35W con cable USB-C incluido.', features: `- Incluye 1 Power Bank Futurem de 20,000mAh con pantalla digital LCD.
@@ -1913,9 +1928,59 @@
         let products = savedLocalCatalog && savedLocalCatalog.length > 0
             ? savedLocalCatalog.filter(p => !deletedProductIds.includes(String(p.id)) && (p.category || '').toLowerCase() !== 'juguetes')
             : initialProducts.filter(p => !deletedProductIds.includes(String(p.id)) && (p.category || '').toLowerCase() !== 'juguetes');
+
+        // Asegurar que los nuevos productos (IDs 35-50) se integren si había un catálogo previo guardado en localStorage
+        const existingIdSet = new Set(products.map(p => String(p.id)));
+        initialProducts.forEach(initP => {
+            const pid = String(initP.id);
+            if (!existingIdSet.has(pid) && !deletedProductIds.includes(pid)) {
+                products.push({ ...initP, id: pid });
+            }
+        });
         
         let localInventory = readStoredJSON('aurum_inventory_v1', {});
         let localMovements = readStoredJSON('aurum_movements_v1', []);
+
+        // Precarga de inventario solicitado (solo asigna si el producto aún no tiene stock registrado)
+        const initialStockSeed = {
+            '4': 4,     // 4 cámaras focos
+            '5': 13,    // 9 + 4 power bank de 10mil mah color negro
+            '8': 8,     // 8 cables 16 pro max
+            '9': 7,     // 7 cables 14 pro max
+            '11': 12,   // 12 audífonos 2da generación
+            '19': 3,    // 3 corrección de postura
+            '27': 4,    // 2 negro + 2 blanco power bank de 20 mil mah
+            '32': 172,  // 85 negro + 87 azul parlante almohada
+            '35': 6,    // 6 glucómetros
+            '36': 1,    // 1 tensiómetro de muñeca
+            '37': 5,    // 5 leds focos de navidad
+            '38': 4,    // 4 power bank de 10 mil no carga rápida
+            '39': 2,    // 2 reloj Apple watch 1.1 de 45mm
+            '40': 2,    // 2 reloj Apple watch 1.1 de 46mm
+            '41': 6,    // 6 audífonos aretes
+            '42': 20,   // 20 cables con soporte
+            '43': 3,    // 3 cables con soporte desmontable
+            '44': 3,    // 3 cables de USB a C 2 A
+            '45': 3,    // 3 cables de USB a C
+            '46': 4,    // 4 cables de 1m de C a lightning
+            '47': 6,    // 6 cables de 1m de USB a lightning
+            '48': 9,    // 9 cables de 2m de USB a lightning
+            '49': 6,    // 6 cables de 2m ...
+            '50': 5     // 5 Jacks de audífonos
+        };
+
+        let invSeedApplied = false;
+        const todaySeedIso = `${getTodayStr()}T12:00:00`;
+        Object.entries(initialStockSeed).forEach(([pid, qty]) => {
+            const key = `stock_${pid}`;
+            if (!localInventory[key]) {
+                localInventory[key] = { qty, cost: 0, lastUpdated: todaySeedIso };
+                invSeedApplied = true;
+            }
+        });
+        if (invSeedApplied) {
+            localStorage.setItem('aurum_inventory_v1', JSON.stringify(localInventory));
+        }
 
         function persistCatalogLocally() {
             localStorage.setItem('aurum_catalog_v2', JSON.stringify(products));
@@ -1954,7 +2019,7 @@
         }
 
         /* =========================================================
-           6. SINCRONIZACIÓN FIREBASE <-> LOCAL
+6. SINCRONIZACIÓN FIREBASE <-> LOCAL
         ========================================================= */
         window.mergeFirebaseCatalog = (fbDocs) => {
             if (!fbDocs || !Array.isArray(fbDocs)) return;
@@ -2037,7 +2102,7 @@
         };
 
         /* =========================================================
-           7. FILTROS, BÚSQUEDA Y RENDERIZADO (CATÁLOGO Y COMBOS)
+7. FILTROS, BÚSQUEDA Y RENDERIZADO (CATÁLOGO Y COMBOS)
         ========================================================= */
         window.renderCategoryFilters = () => {
             const cont = document.getElementById('categoryFilterContainer');
@@ -2182,7 +2247,6 @@
             const countLabel = document.getElementById('catalogCountLabel');
             if (!grid) return;
 
-            // Los combos se muestran en su sección exclusiva; el catálogo reúne el resto de productos.
             let f = products.filter(p => {
                 if (isProductCombo(p)) return false;
 
@@ -2215,7 +2279,7 @@
         };
 
         /* =========================================================
-           8. MODALES PÚBLICOS, COMPARTIR Y CARRITO
+8. MODALES PÚBLICOS, COMPARTIR Y CARRITO
         ========================================================= */
         let currId = null;
         let currQty = 1;
@@ -2347,9 +2411,9 @@ ${p.desc}
             const t = (Number(p.price || 0) * currQty).toFixed(2);
             const msg = `¡Hola AURUM! 👋 Deseo solicitar el siguiente producto:
 
-• *${currQty}x ${p.name}*
-• *Subtotal en producto:* $${t}
-• *Valor de envío:* A coordinar con la tienda
+- *${currQty}x ${p.name}*
+- *Subtotal en producto:* $${t}
+- *Valor de envío:* A coordinar con la tienda
 
 ¿Me confirman disponibilidad para coordinar el envío?`;
             window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
@@ -2533,7 +2597,7 @@ Quedo atento(a) para coordinar el valor de envío y el despacho.`;
         };
 
         /* =========================================================
-           9. PANEL ADMINISTRADOR PRIVADO (100% FUNCIONAL CON FIREBASE)
+9. PANEL ADMINISTRADOR PRIVADO (100% FUNCIONAL CON FIREBASE)
         ========================================================= */
         window.openAdminLoginModal = () => {
             document.getElementById('adminPinInput').value = '';
@@ -3055,7 +3119,7 @@ ${lowList.slice(0, 12).join('\\n')}`;
         };
 
         /* =========================================================
-           10. INICIALIZACIÓN
+10. INICIALIZACIÓN
         ========================================================= */
         window.addEventListener('DOMContentLoaded', () => {
             window.renderCategoryFilters();
