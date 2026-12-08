@@ -1,23 +1,20 @@
 {
-  "name": "AURUM | Tienda Online Exclusiva",
+  "name": "AURUM | Calidad que vale oro",
   "short_name": "AURUM",
-  "description": "Calidad que vale oro. Catálogo oficial y gestión AURUM.",
+  "description": "Tienda online exclusiva de tecnología, hogar, cuidado personal y accesorios con cobertura en todo el Ecuador.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#050505",
   "theme_color": "#050505",
-  "orientation": "portrait",
+  "lang": "es-EC",
+  "categories": ["shopping", "lifestyle"],
   "icons": [
     {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any maskable"
     }
   ]

@@ -1,0 +1,36 @@
+rules_version = '2';
+
+// Reglas recomendadas para Firebase Firestore — AURUM Tienda Online
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      // Para máxima seguridad en producción, activa Email/Password en Firebase Auth
+      // y cambia esta línea por:
+      // return request.auth != null && request.auth.token.email == 'tu-correo@aurum.ec';
+      return isSignedIn();
+    }
+
+    // Catálogo público y cupones: lectura libre, escritura solo admin
+    match /artifacts/aurum-tienda/public/data/catalog_products/{productId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /artifacts/aurum-tienda/public/data/coupons/{couponId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Inventario y movimientos: solo administrador
+    match /artifacts/aurum-tienda/private/{document=**} {
+      allow read, write: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
