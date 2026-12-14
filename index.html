@@ -796,6 +796,7 @@ img { max-width: 100%; }
                 <button type="button" onclick="window.navigateToView('catalog')" data-nav="catalog" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-semibold text-gray-300 hover:text-white border border-transparent transition-all">Catálogo</button>
                 <button type="button" onclick="window.navigateToView('combos')" data-nav="combos" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-semibold text-gray-300 hover:text-white border border-transparent transition-all flex items-center gap-1.5"><i class="fas fa-fire text-amber-500 text-[10px]" aria-hidden="true"></i> Combos VIP</button>
                 <button type="button" onclick="window.navigateToView('info')" data-nav="info" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-semibold text-gray-300 hover:text-white border border-transparent transition-all">Garantía</button>
+                <button type="button" onclick="window.openTrackingModal()" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-semibold text-gold-champagne hover:text-white border border-transparent transition-all flex items-center gap-1.5"><i class="fas fa-truck-fast text-gold-light text-[10px]" aria-hidden="true"></i> Rastrear</button>
             </nav>
 
             <div class="flex-1 max-w-md mx-auto sm:mx-2 relative hidden sm:block">
@@ -1031,6 +1032,7 @@ img { max-width: 100%; }
                 <div>
                     <h3 class="font-cinzel text-xs text-gold-light uppercase tracking-[0.2em] mb-4 font-bold">Información y Garantía</h3>
                     <ul class="text-xs text-gray-300 space-y-3 font-light">
+                        <li><button type="button" onclick="window.openTrackingModal()" class="hover:text-gold-light transition-colors flex items-center gap-2"><i class="fas fa-map-location-dot text-gold" aria-hidden="true"></i> Rastrear mi Pedido / Guía</button></li>
                         <li><button type="button" onclick="window.openInfoModal('garantias')" class="hover:text-gold-light transition-colors flex items-center gap-2"><i class="fas fa-shield-alt text-gold" aria-hidden="true"></i> 1 Mes de Garantía Directa</button></li>
                         <li><button type="button" onclick="window.openInfoModal('envios')" class="hover:text-gold-light transition-colors flex items-center gap-2"><i class="fas fa-truck text-gold" aria-hidden="true"></i> Envíos y Pago Contra Entrega</button></li>
                         <li><button type="button" onclick="window.openInfoModal('faq')" class="hover:text-gold-light transition-colors flex items-center gap-2"><i class="fas fa-question-circle text-gold" aria-hidden="true"></i> ¿Cómo comprar en AURUM?</button></li>
@@ -1057,7 +1059,7 @@ img { max-width: 100%; }
     </section>
 
     <!-- DOCK FLOTANTE MÓVIL -->
-    <nav id="mobileBottomNav" aria-label="Navegación móvil" class="lg:hidden fixed bottom-3 inset-x-2.5 z-40 glass-dock rounded-2xl p-1.5 grid grid-cols-4 gap-1">
+    <nav id="mobileBottomNav" aria-label="Navegación móvil" class="lg:hidden fixed bottom-3 inset-x-2.5 z-40 glass-dock rounded-2xl p-1.5 grid grid-cols-5 gap-1">
         <button type="button" onclick="window.navigateToView('home')" data-nav="home" aria-current="page" class="mobile-dock-btn active rounded-xl py-2 flex flex-col items-center justify-center gap-0.5 text-gray-400">
             <i class="fas fa-home text-xs sm:text-sm transition-transform" aria-hidden="true"></i>
             <span class="text-[9px] font-bold tracking-wide">Inicio</span>
@@ -1069,6 +1071,10 @@ img { max-width: 100%; }
         <button type="button" onclick="window.navigateToView('combos')" data-nav="combos" class="mobile-dock-btn rounded-xl py-2 flex flex-col items-center justify-center gap-0.5 text-gray-400">
             <i class="fas fa-fire text-xs sm:text-sm transition-transform" aria-hidden="true"></i>
             <span class="text-[9px] font-bold tracking-wide">Combos</span>
+        </button>
+        <button type="button" onclick="window.openTrackingModal()" class="mobile-dock-btn rounded-xl py-2 flex flex-col items-center justify-center gap-0.5 text-gold-champagne">
+            <i class="fas fa-truck-fast text-xs sm:text-sm transition-transform" aria-hidden="true"></i>
+            <span class="text-[9px] font-bold tracking-wide">Rastrear</span>
         </button>
         <button type="button" onclick="window.navigateToView('info')" data-nav="info" class="mobile-dock-btn rounded-xl py-2 flex flex-col items-center justify-center gap-0.5 text-gray-400">
             <i class="fas fa-shield-halved text-xs sm:text-sm transition-transform" aria-hidden="true"></i>
@@ -4768,6 +4774,165 @@ window.sendInventorySummaryToWA = () => {
             console.warn("Firebase offline fallback:", err);
             setStatus("Modo local (Firebase no disponible)", "warn");
         }
+    </script>
+    <!-- MODAL: RASTREAR PEDIDO Y GUÍA EN VIVO (JETBY + AURUM) -->
+    <div id="trackingOrderModal" role="dialog" aria-modal="true" aria-label="Rastrear Pedido AURUM" class="fixed inset-0 bg-black/90 backdrop-blur-md z-[95] hidden items-center justify-center p-4" onclick="if(event.target===this) window.closeTrackingModal()">
+        <div class="modal-pop bg-[#121212] border border-gold/40 w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+            <div class="px-5 py-4 bg-black/60 border-b border-gold/25 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold-light">
+                        <i class="fas fa-truck-fast"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-serif text-base text-white font-bold">Rastrear Mi Pedido y Guía</h4>
+                        <p class="text-[11px] text-gray-400">Seguimiento en tiempo real · Envíos a todo Ecuador</p>
+                    </div>
+                </div>
+                <button type="button" onclick="window.closeTrackingModal()" aria-label="Cerrar rastreo" class="text-gray-400 hover:text-white p-1"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-5 space-y-4 overflow-y-auto text-xs">
+                <div class="flex gap-2">
+                    <input type="text" id="trackingQueryInput" placeholder="Ej: AUR-123456, JTB005577 o tu teléfono 099..." onkeydown="if(event.key==='Enter') window.lookupOrderTracking()" class="flex-1 bg-black border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-gold-light">
+                    <button type="button" id="btnLookupTracking" onclick="window.lookupOrderTracking()" class="gold-btn-gradient text-black font-extrabold px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider shrink-0">
+                        <i class="fas fa-search mr-1"></i> Buscar
+                    </button>
+                </div>
+                <div id="trackingResultContainer" class="text-center text-gray-400 py-6 text-xs">
+                    Ingresa tu código de orden (<strong>AUR-...</strong>), número de guía (<strong>JTB...</strong>) o tu celular para consultar el estado en vivo.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function initAurumTrackingPortal() {
+            function getApiBase() {
+                const apiParam = new URLSearchParams(window.location.search).get('api') || '';
+                if (apiParam) return apiParam.replace(/\/$/, '');
+                if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') return '';
+                return 'https://aurum-backend-4e93.onrender.com';
+            }
+
+            window.openTrackingModal = (prefill = '') => {
+                const modal = document.getElementById('trackingOrderModal');
+                const input = document.getElementById('trackingQueryInput');
+                if (!modal) return;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+                if (prefill && input) {
+                    input.value = String(prefill).trim();
+                    window.lookupOrderTracking();
+                } else if (input) {
+                    setTimeout(() => input.focus(), 100);
+                }
+            };
+
+            window.closeTrackingModal = () => {
+                const modal = document.getElementById('trackingOrderModal');
+                if (!modal) return;
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            };
+
+            window.lookupOrderTracking = async () => {
+                const input = document.getElementById('trackingQueryInput');
+                const box = document.getElementById('trackingResultContainer');
+                const btn = document.getElementById('btnLookupTracking');
+                const q = String(input?.value || '').trim();
+                if (!q || q.length < 4) {
+                    if (box) box.innerHTML = '<p class="text-amber-300">Por favor escribe tu código de orden, guía o teléfono (mínimo 4 caracteres).</p>';
+                    return;
+                }
+                if (btn) {
+                    btn.disabled = true;
+                    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+                }
+                if (box) {
+                    box.innerHTML = '<div class="py-6 text-gold-champagne"><i class="fas fa-spinner fa-spin mr-2"></i>Consultando seguimiento en vivo...</div>';
+                }
+                try {
+                    const res = await fetch(`${getApiBase()}/api/store/tracking?q=${encodeURIComponent(q)}`);
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok) throw new Error(data.error || 'No se pudo consultar el pedido.');
+                    if (!data.found || !data.tracking) {
+                        box.innerHTML = '<div class="p-4 rounded-2xl bg-white/5 border border-white/10 text-gray-300">No encontramos un envío con ese dato. Verifica el código o escríbenos por WhatsApp.</div>';
+                        return;
+                    }
+                    const t = data.tracking;
+                    const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+                    const statusLabels = {
+                        pendiente_guia: 'Confirmado · Por Generar Guía',
+                        pendiente: 'Pendiente de Despacho',
+                        guia_generada: 'Guía Generada',
+                        despachado: 'En Camino / Tránsito',
+                        entregado: 'Entregado ✓',
+                        novedad: 'Novedad de Entrega',
+                        devolucion: 'En Devolución',
+                        cancelado: 'Cancelado'
+                    };
+                    const stLabel = t.jetbyStatus || statusLabels[t.logisticsStatus] || t.logisticsStatus;
+                    const itemsHtml = Array.isArray(t.items) && t.items.length > 0
+                        ? `<div class="space-y-2 text-left">${t.items.map(it => `
+                            <div class="flex items-center gap-3 p-2.5 rounded-xl bg-black/50 border border-white/10">
+                                ${it.photoUrl ? `<img src="${esc(it.photoUrl)}" alt="${esc(it.name)}" class="w-11 h-11 rounded-lg object-cover border border-white/10 shrink-0">` : `<div class="w-11 h-11 rounded-lg bg-white/5 flex items-center justify-center text-gold-light shrink-0"><i class="fas fa-box"></i></div>`}
+                                <div class="min-w-0 flex-1">
+                                    <div class="font-bold text-white truncate">${esc(it.qty)}x ${esc(it.name)}</div>
+                                    ${it.variant ? `<div class="text-[10px] text-gray-400">${esc(it.variant)}</div>` : ''}
+                                </div>
+                            </div>`).join('')}</div>`
+                        : '';
+                    const eventsHtml = Array.isArray(t.timeline) && t.timeline.length > 0
+                        ? `<div class="space-y-1.5 text-left pt-2 border-t border-white/10">
+                            <div class="text-[10px] uppercase tracking-wider font-bold text-gold-light">Historial en Vivo</div>
+                            ${t.timeline.slice().reverse().map(ev => `
+                                <div class="flex justify-between gap-2 p-2 rounded-lg bg-black/40 border border-white/5">
+                                    <div>
+                                        <div class="font-semibold text-white">${esc(ev.estado)}</div>
+                                        ${ev.descripcion && ev.descripcion !== ev.estado ? `<div class="text-[10px] text-gray-400">${esc(ev.descripcion)}</div>` : ''}
+                                    </div>
+                                    <span class="text-[10px] text-gray-400 shrink-0">${esc(String(ev.fecha || '').slice(0, 16))}</span>
+                                </div>
+                            `).join('')}
+                           </div>`
+                        : '';
+
+                    box.innerHTML = `
+                        <div class="text-left space-y-3">
+                            <div class="p-4 rounded-2xl bg-black/60 border border-gold/30 space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-mono font-extrabold text-gold-light text-sm">${esc(t.orderNumber)}</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold-champagne text-[11px] font-bold">${esc(stLabel)}</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2 text-[11px] text-gray-300 pt-1">
+                                    <div><span class="text-gray-500 block text-[10px]">Courier</span><strong class="text-white">${esc(t.courier || 'Servientrega')}</strong></div>
+                                    <div><span class="text-gray-500 block text-[10px]">N° de Guía</span><strong class="text-gold-light font-mono">${esc(t.trackingNumber || 'Pendiente')}</strong></div>
+                                    <div><span class="text-gray-500 block text-[10px]">Destino</span><strong class="text-white">${esc([t.city, t.province].filter(Boolean).join(', ') || 'Ecuador')}</strong></div>
+                                    ${t.totalCod > 0 ? `<div><span class="text-gray-500 block text-[10px]">Total Contra Entrega</span><strong class="text-green-400">$${Number(t.totalCod).toFixed(2)}</strong></div>` : ''}
+                                </div>
+                                ${t.trackingUrl ? `<a href="${esc(t.trackingUrl)}" target="_blank" rel="noopener" class="mt-2 w-full gold-btn-gradient text-black font-extrabold py-2.5 rounded-xl text-[11px] uppercase tracking-wider flex items-center justify-center gap-2"><i class="fas fa-external-link-alt"></i> Abrir Rastreo Oficial Jetby</a>` : ''}
+                            </div>
+                            ${itemsHtml}
+                            ${eventsHtml}
+                        </div>
+                    `;
+                } catch (err) {
+                    box.innerHTML = `<div class="p-3 rounded-xl bg-red-950/50 border border-red-500/35 text-red-200">${String(err.message || 'Error consultando envío')}</div>`;
+                } finally {
+                    if (btn) {
+                        btn.disabled = false;
+                        btn.innerHTML = '<i class="fas fa-search mr-1"></i> Buscar';
+                    }
+                }
+            };
+
+            const params = new URLSearchParams(window.location.search);
+            const autoTrack = params.get('guia') || params.get('rastrear');
+            if (autoTrack) {
+                setTimeout(() => window.openTrackingModal(autoTrack), 500);
+            }
+        })();
     </script>
 </body>
 </html>
