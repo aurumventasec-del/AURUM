@@ -1001,7 +1001,7 @@ img { max-width: 100%; }
                 <div class="w-11 h-11 rounded-xl bg-gold/10 border border-gold/35 flex items-center justify-center text-gold-light shrink-0"><i class="fas fa-truck-fast text-lg" aria-hidden="true"></i></div>
                 <div>
                     <p class="text-xs font-bold text-white uppercase tracking-wider">Cobertura Nacional</p>
-                    <p class="text-[11px] text-gray-400 mt-0.5">Servientrega y couriers aliados</p>
+                    <p class="text-[11px] text-gray-400 mt-0.5">Despacho nacional Jetby y couriers</p>
                 </div>
             </div>
             <div class="gold-border-glow flex items-center gap-3.5 rounded-2xl p-4">
@@ -1238,9 +1238,8 @@ img { max-width: 100%; }
                 <div class="grid grid-cols-2 gap-2">
                     <input type="text" id="custAddress" autocomplete="street-address" placeholder="Sector / Dirección o Ref." class="bg-black border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-gold-light">
                     <select id="custDeliveryType" aria-label="Modalidad de entrega" class="bg-black border border-white/15 rounded-xl px-2.5 py-2 text-xs text-gray-200 outline-none focus:border-gold-light">
-                        <option value="Pago Contra Entrega">Pago Contra Entrega</option>
-                        <option value="Servientrega">Agencia Servientrega</option>
-                        <option value="Gintracom / Yobel / Transsaem">Courier Contra Entrega</option>
+                        <option value="A Domicilio (Contra Entrega)">A Domicilio (Contra Entrega)</option>
+                        <option value="Retiro en Agencia Servientrega">Retiro en Agencia Servientrega</option>
                         <option value="Coordinar con Asesor">Coordinar con Asesor</option>
                     </select>
                 </div>
@@ -3619,7 +3618,7 @@ window.openInfoModal = (type) => {
         b.innerHTML = '<p>• Todos nuestros productos cuentan con <strong>1 mes de garantía directa</strong> por defectos de fábrica.</p><p>• Para hacer efectiva la garantía es indispensable conservar la caja, manuales y empaques originales en perfecto estado.</p>';
     } else if (type === 'envios') {
         t.innerText = 'Envíos y Pago Contra Entrega';
-        b.innerHTML = '<p>• Despachamos a todas las provincias del Ecuador mediante <strong>Servientrega, Gintracom, Yobel y Transsaem</strong>.</p><p>• El valor de envío se coordina directamente con la tienda según tu ciudad o sector, y puedes pagar al recibir tu pedido.</p>';
+        b.innerHTML = '<p>• Despachamos a todas las provincias del Ecuador mediante nuestra red logística <strong>Jetby (LAAR Courier, Gintracom, Tramaco, RAAL, Servientrega y más)</strong>.</p><p>• Si eliges <strong>Domicilio</strong>, asignamos la transportadora óptima según tu ciudad; si prefieres retirar en oficina, puedes elegir <strong>Retiro en Agencia Servientrega</strong> y cancelar contra entrega al recibir.</p>';
     } else {
         t.innerText = '¿Cómo comprar en AURUM?';
         b.innerHTML = '<p><strong>1. Elige tus productos:</strong> Selecciona color/variante y agrégalos al carrito o toca en "Pedir Ahora".</p><p><strong>2. Usa tu cupón:</strong> Si tienes código de descuento (ej. <strong>AURUM10</strong> o <strong>TIKTOK5</strong>), aplícalo en el carrito.</p><p><strong>3. Coordinamos tu envío:</strong> Confirmamos por WhatsApp el envío y recibes tu pedido con total seguridad.</p>';
@@ -4906,7 +4905,7 @@ window.sendInventorySummaryToWA = () => {
                                     <span class="px-2.5 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold-champagne text-[11px] font-bold">${esc(stLabel)}</span>
                                 </div>
                                 <div class="grid grid-cols-2 gap-2 text-[11px] text-gray-300 pt-1">
-                                    <div><span class="text-gray-500 block text-[10px]">Courier</span><strong class="text-white">${esc(t.courier || 'Servientrega')}</strong></div>
+                                    <div><span class="text-gray-500 block text-[10px]">Courier</span><strong class="text-white">${esc(t.courier || (t.deliveryType === 'agencia_servientrega' ? 'Servientrega' : 'Por asignar en Jetby'))}</strong></div>
                                     <div><span class="text-gray-500 block text-[10px]">N° de Guía</span><strong class="text-gold-light font-mono">${esc(t.trackingNumber || 'Pendiente')}</strong></div>
                                     <div><span class="text-gray-500 block text-[10px]">Destino</span><strong class="text-white">${esc([t.city, t.province].filter(Boolean).join(', ') || 'Ecuador')}</strong></div>
                                     ${t.totalCod > 0 ? `<div><span class="text-gray-500 block text-[10px]">Total Contra Entrega</span><strong class="text-green-400">$${Number(t.totalCod).toFixed(2)}</strong></div>` : ''}
